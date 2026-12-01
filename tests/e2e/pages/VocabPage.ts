@@ -7,6 +7,9 @@ export class VocabPage {
   readonly dateInput: Locator
   /** 這一頁在背哪個考試的單字（從考試頁帶進來，不用再選） */
   readonly examName: Locator
+  /** 今天的字背完後出現的小考 */
+  readonly quiz: Locator
+  readonly questions: Locator
 
   constructor(private readonly page: Page) {
     this.summary = page.getByTestId('vocab-summary')
@@ -14,6 +17,8 @@ export class VocabPage {
     this.days = page.getByTestId('vocab-day')
     this.dateInput = page.getByTestId('vocab-exam-date').locator('input')
     this.examName = page.getByTestId('vocab-exam-name')
+    this.quiz = page.getByTestId('vocab-quiz')
+    this.questions = page.getByTestId('vocab-quiz-question')
   }
 
   /** 固定「今天」是哪一天，再打開單字頁 */
@@ -29,5 +34,12 @@ export class VocabPage {
 
   word(text: string) {
     return this.words.filter({ hasText: text }).first()
+  }
+
+  /** 把今天要背的字全部打勾 */
+  async learnAllToday() {
+    const count = await this.words.count()
+    for (let i = 0; i < count; i++) await this.words.nth(i).locator('label').click()
+    await expect(this.page.getByTestId('vocab-done')).toBeVisible()
   }
 }
