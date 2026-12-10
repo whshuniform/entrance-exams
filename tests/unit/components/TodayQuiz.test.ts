@@ -65,16 +65,23 @@ describe('TodayQuiz', () => {
     const question = wrapper.findAll('[data-test="vocab-quiz-question"]').find(item => item.text().includes('放棄'))!
     expect(question.find('[data-test="vocab-quiz-first"]').text()).toBe('a')
     expect(question.find('[data-test="vocab-quiz-last"]').text()).toBe('n')
-    expect(question.find('input').attributes('maxlength')).toBe('5')
-    expect(question.find('[data-test="vocab-quiz-hint"]').text()).toBe('5 個字母')
   })
 
-  it('TodayQuiz_BlankPhrase_ShouldTellThereIsASpace', async () => {
-    const wrapper = await mountSuspended(TodayQuiz, { props: { words: [{ word: 'a little', zh: '一點' }], pool } })
+  it('TodayQuiz_Blank_ShouldNotHintHowManyLetters', async () => {
+    const wrapper = await mountSuspended(TodayQuiz, {
+      props: { words: [{ word: 'abandon', zh: '放棄' }, { word: 'a little', zh: '一點' }], pool },
+    })
 
     await wrapper.find('[data-test="vocab-quiz-blank"]').trigger('click')
 
-    expect(wrapper.find('[data-test="vocab-quiz-hint"]').text()).toBe('5 個字母，含空格')
+    expect(wrapper.find('[data-test="vocab-quiz-hint"]').exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('個字母')
+    for (const input of wrapper.findAll('input')) {
+      expect(input.attributes('maxlength')).toBeUndefined()
+      expect(input.attributes('placeholder') ?? '').not.toContain('_')
+      expect(input.attributes('aria-label')).not.toContain('個字母')
+      expect(input.attributes('style') ?? '').not.toContain('ch')
+    }
   })
 
   it('TodayQuiz_BlankSubmit_ShouldGradeTypedLetters', async () => {
