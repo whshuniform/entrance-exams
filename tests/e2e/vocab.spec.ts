@@ -12,7 +12,7 @@ test.describe('必背單字每日規劃', () => {
     await expect(page).toHaveURL(/\/vocab\?exam=gsat$/)
     await expect(menu.header.getByRole('heading', { level: 1 })).toHaveText('背單字')
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
-    await expect(page).toHaveTitle('大學學科能力測驗 背單字')
+    await expect(page).toHaveTitle('大學學科能力測驗 背單字｜考古題')
   })
 
   test('單字頁_按返回鍵_回到學測頁', async ({ page }) => {
@@ -112,7 +112,7 @@ test.describe('必背單字每日規劃', () => {
     await expect(page.getByText('選考試')).toHaveCount(0)
     await expect(vocab.summary).toContainText('每天背 6 個字')
     await expect(page.getByTestId('app-back')).toHaveAccessibleName('返回國中會考')
-    await expect(page).toHaveTitle('國中教育會考 背單字')
+    await expect(page).toHaveTitle('國中教育會考 背單字｜考古題')
   })
 
   test('今天的字和每天進度_放在白色卡片上_背景橫線不會穿過單字', async ({ page }) => {

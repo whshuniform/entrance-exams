@@ -1,5 +1,10 @@
 import { defaultOptions } from '@primevue/core/config'
 import HandDrawnPreset from './app/theme/hand-drawn-preset'
+import { DEFAULT_SITE_URL, OG_IMAGE_SIZE, SITE_DESCRIPTION, SITE_NAME, SITE_PAGES, ogImageFor, pageTitle } from './shared/utils/seo'
+
+const baseURL = process.env.NUXT_APP_BASE_URL || '/'
+// 正式網址：canonical、分享卡片、sitemap 都要完整網址
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-10-01',
@@ -14,19 +19,39 @@ export default defineNuxtConfig({
     '/vocab': { ssr: false },
   },
   nitro: {
-    prerender: { routes: ['/', '/gsat', '/gsat/practice', '/ast', '/ast/practice', '/cap', '/cap/practice', '/quiz', '/vocab'] },
+    // sitemap 的頁面＋作答頁，再加上 sitemap.xml、robots.txt
+    prerender: { routes: [...SITE_PAGES, '/quiz', '/sitemap.xml', '/robots.txt'] },
+  },
+  runtimeConfig: {
+    public: { siteUrl },
   },
   app: {
-    baseURL: process.env.NUXT_APP_BASE_URL || '/',
+    baseURL,
     head: {
       // 網站本來就是中文：用瀏覽器認得的 zh-TW，並關掉 Google 翻譯提示
       htmlAttrs: { lang: 'zh-TW', translate: 'no' },
-      title: '考古題',
+      // 各頁用 usePageSeo 蓋過；只在瀏覽器畫的頁面（作答頁）分享時至少有網站的卡片
+      title: pageTitle(),
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'google', content: 'notranslate' },
+        { name: 'description', content: SITE_DESCRIPTION },
+        { name: 'theme-color', content: '#fbf7ec' },
+        { property: 'og:site_name', content: SITE_NAME },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:locale', content: 'zh_TW' },
+        { property: 'og:title', content: pageTitle() },
+        { property: 'og:description', content: SITE_DESCRIPTION },
+        { property: 'og:image', content: ogImageFor(siteUrl) },
+        { property: 'og:image:width', content: String(OG_IMAGE_SIZE.width) },
+        { property: 'og:image:height', content: String(OG_IMAGE_SIZE.height) },
+        { property: 'og:image:alt', content: pageTitle() },
+        { name: 'twitter:card', content: 'summary_large_image' },
       ],
       link: [
+        // app.head 的連結不會自動加 baseURL，要自己接
+        { rel: 'icon', type: 'image/svg+xml', href: `${baseURL}favicon.svg` },
+        { rel: 'apple-touch-icon', href: `${baseURL}apple-touch-icon.png` },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {

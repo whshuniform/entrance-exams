@@ -186,12 +186,13 @@ const heading = !quiz ? '找不到考卷' : quizHeading(quiz.config, quiz.papers
 const exam = findExam(String(route.query.exam ?? ''))
 const back = exam ? { to: `/${exam.id}`, label: exam.name } : { to: '/', label: '首頁' }
 
-useHead({ title: pageTitle() })
+// 作答頁網址參數組合無限多，不讓搜尋引擎收錄；分享時仍有標題和考試的分享圖
+usePageSeo({ title: quizTitle(), path: '/quiz', examId: exam?.id, noindex: true })
 
 /** 網頁標題用考試全名，例如「115 學年度大學學科能力測驗 國語文綜合能力測驗」 */
-function pageTitle() {
+function quizTitle() {
   const first = quiz?.papers[0]
-  if (!first || !exam) return '找不到考卷｜考古題'
+  if (!first || !exam) return '找不到考卷'
   return isRandom
     ? `${exam.fullName} ${first.subject} 隨機抽題`
     : `${first.year} 學年度${exam.fullName} ${first.subject}`
