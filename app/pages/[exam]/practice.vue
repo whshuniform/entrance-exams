@@ -19,7 +19,13 @@ definePageMeta({ validate: route => !!findExam(String(route.params.exam))?.paper
 const route = useRoute()
 const exam = findExam(String(route.params.exam))!
 
-useHead({ title: `${exam.fullName} 作試題` })
+usePageSeo({
+  title: `${exam.fullName} 作試題`,
+  description: `${exam.fullName}考古題線上作答：選科目，整份考卷或從幾個年度隨機抽題，可以計時。交卷馬上批改，看${exam.id === 'cap' ? '等級標示' : '級分、名次'}和每題答對率。`,
+  path: `/${exam.id}/practice`,
+  examId: exam.id,
+  breadcrumbs: [{ name: exam.name, path: `/${exam.id}` }, { name: '作試題', path: `/${exam.id}/practice` }],
+})
 
 function onStart(config: QuizConfig) {
   navigateTo({ path: '/quiz', query: toQuizQuery(config) })

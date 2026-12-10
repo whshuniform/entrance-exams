@@ -95,7 +95,13 @@ const examKind = computed(() => findExam(examId.value)!)
 const back = computed(() => ({ to: `/${examKind.value.id}`, label: examKind.value.name }))
 
 // 網頁標題用考試全名，例如「大學學科能力測驗 背單字」
-useHead({ title: () => `${examKind.value.fullName} 背單字` })
+usePageSeo({
+  title: () => `${examKind.value.fullName} 背單字`,
+  description: () => `${examKind.value.fullName}必背單字：設定考試日期，每天排好要背的字，背完來個小考，進度存在自己的瀏覽器。`,
+  path: '/vocab',
+  examId: () => examKind.value.id,
+  breadcrumbs: [{ name: '背單字', path: '/vocab' }],
+})
 
 /** 今天的字全部打勾後才出小考 */
 const quizReady = computed(() => plan.value.words.length > 0 && plan.value.doneToday === plan.value.words.length)

@@ -203,7 +203,7 @@ test.describe('作試題設定表選模式、科目、年度和計時', () => {
     await quiz.goto()
 
     await expect(page.getByTestId('app-header').getByRole('heading', { level: 1 })).toHaveText('115年 國語文綜合能力測驗')
-    await expect(page).toHaveTitle('115 學年度大學學科能力測驗 國語文綜合能力測驗')
+    await expect(page).toHaveTitle('115 學年度大學學科能力測驗 國語文綜合能力測驗｜考古題')
     await expect(page.getByText('練習本')).toHaveCount(0)
     await expect(page.getByTestId('app-back')).toHaveAccessibleName('返回大學學測')
     await page.getByTestId('app-back').click()

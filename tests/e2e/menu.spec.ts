@@ -31,7 +31,7 @@ test.describe('首頁選考試 → 考試頁選作試題或背單字', () => {
 
     await expect(menu.header.getByRole('heading', { level: 1 })).toHaveText('考古題')
     await expect(menu.backLink).toHaveCount(0)
-    await expect(page).toHaveTitle('考古題')
+    await expect(page).toHaveTitle('考古題｜學測、分科、會考歷屆試題線上練習')
   })
 
   test('點大學學測_進到學測頁_header標題是大學學測_網頁標題是全名', async ({ page }) => {
@@ -41,7 +41,7 @@ test.describe('首頁選考試 → 考試頁選作試題或背單字', () => {
     await menu.item('gsat').click()
 
     await expect(page).toHaveURL(/\/gsat$/)
-    await expect(page).toHaveTitle('大學學科能力測驗')
+    await expect(page).toHaveTitle('大學學科能力測驗｜考古題')
     await expect(menu.header.getByRole('heading', { level: 1 })).toHaveText('大學學測')
     await expect(menu.item('quiz')).toContainText('作試題')
     await expect(menu.item('vocab')).toContainText('背單字')
@@ -57,7 +57,7 @@ test.describe('首頁選考試 → 考試頁選作試題或背單字', () => {
     await expect(page).toHaveURL(/\/gsat\/practice$/)
     await expect(page.getByTestId('quiz-setup')).toHaveAttribute('data-ready', 'true')
     await expect(menu.header.getByRole('heading', { level: 1 })).toHaveText('作試題')
-    await expect(page).toHaveTitle('大學學科能力測驗 作試題')
+    await expect(page).toHaveTitle('大學學科能力測驗 作試題｜考古題')
     await expect(home.mode('full')).toBeVisible()
     await expect(home.subject('chinese')).toBeVisible()
   })

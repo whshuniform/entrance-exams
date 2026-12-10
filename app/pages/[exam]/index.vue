@@ -13,7 +13,13 @@ const route = useRoute()
 const exam = findExam(String(route.params.exam))!
 
 // 網頁標題用全名，例如「大學學科能力測驗」
-useHead({ title: exam.fullName })
+usePageSeo({
+  title: exam.fullName,
+  description: examDescription(exam),
+  path: `/${exam.id}`,
+  examId: exam.id,
+  breadcrumbs: [{ name: exam.name, path: `/${exam.id}` }],
+})
 
 const items = examActivities(exam, { hasVocabPage: useRouter().hasRoute('vocab') })
 </script>

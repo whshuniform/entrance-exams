@@ -7,7 +7,10 @@
 <script setup lang="ts">
 import { examCatalog } from '~/data/catalog'
 
-useHead({ title: '考古題' })
+usePageSeo({
+  path: '/',
+  jsonLd: [websiteJsonLd(useRuntimeConfig().public.siteUrl, SITE_DESCRIPTION)],
+})
 
 const items = examMenu(examCatalog, { hasVocabPage: useRouter().hasRoute('vocab') })
 </script>
