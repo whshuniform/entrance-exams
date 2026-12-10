@@ -80,19 +80,15 @@
               <span data-test="vocab-quiz-first" :class="$style['today-quiz__letter']">{{ question.pattern.first }}</span>
               <InputText
                 v-model="typed[i]"
-                :maxlength="question.pattern.slots.length"
-                :placeholder="question.pattern.slots.join('')"
                 :disabled="submitted"
-                :aria-label="`第 ${i + 1} 題，填中間 ${question.pattern.hidden.length} 個字母`"
+                :aria-label="`第 ${i + 1} 題，填中間的字母`"
                 autocapitalize="off"
                 autocomplete="off"
                 autocorrect="off"
                 spellcheck="false"
-                :style="{ width: `calc(${question.pattern.slots.length}ch + 1.5em)` }"
                 :class="$style['today-quiz__input']"
               />
               <span data-test="vocab-quiz-last" :class="$style['today-quiz__letter']">{{ question.pattern.last }}</span>
-              <small data-test="vocab-quiz-hint" :class="$style['today-quiz__hint']">{{ blankHint(question.pattern) }}</small>
             </div>
             <p v-if="submitted && !isCorrect(i)" data-test="vocab-quiz-answer" :class="$style['today-quiz__answer']">
               答案：{{ lookupWord(question.word.word) }}
@@ -152,11 +148,6 @@ function start(type: QuizType) {
   } else {
     blankQuestions.value = shuffle(props.words).map(word => ({ word, pattern: blankPattern(word.word) }))
   }
-}
-
-/** 填充題要填幾個字母；片語提醒中間有空格 */
-function blankHint(pattern: BlankPattern) {
-  return `${pattern.hidden.length} 個字母${pattern.slots.includes(' ') ? '，含空格' : ''}`
 }
 
 function isCorrect(i: number) {
@@ -323,13 +314,10 @@ function questionClass(i: number) {
     font-weight: 700;
   }
 
-  &__hint {
-    margin-left: 0.25rem;
-    font-size: 0.8rem;
-    color: var(--color-pencil);
-  }
-
+  // 固定寬度，不讓框框長短透露字母數
   &__input {
+    width: 10em;
+    min-width: 0;
     max-width: 100%;
     font-size: 1.2rem;
     letter-spacing: 0.1em;
