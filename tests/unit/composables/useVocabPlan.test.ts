@@ -57,6 +57,23 @@ describe('useVocabPlan', () => {
     expect(vocab.learnedCount.value).toBe(0)
   })
 
+  it('useVocabPlan_CheckAllTodayWords_ShouldMarkTodayDone', () => {
+    const vocab = useVocabPlan(exams, { today })
+
+    expect(vocab.todayDone.value).toBe(false)
+    vocab.toggle('able')
+    expect(vocab.todayDone.value).toBe(false)
+    vocab.toggle('zoo')
+    expect(vocab.todayDone.value).toBe(true)
+  })
+
+  it('useVocabPlan_NoWordsToday_ShouldNotBeDone', () => {
+    const vocab = useVocabPlan(exams, { today: () => '2027-01-23' })
+
+    expect(vocab.plan.value.words).toHaveLength(0)
+    expect(vocab.todayDone.value).toBe(false)
+  })
+
   it('useVocabPlan_PickLevels_ShouldPlanOnlyThoseLevels', () => {
     const vocab = useVocabPlan(exams, { today })
 

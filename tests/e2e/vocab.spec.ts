@@ -159,7 +159,57 @@ test.describe('必背單字每日規劃', () => {
     await expect(vocab.quiz).toHaveCount(0)
   })
 
-  test('今天的字全打勾_出現小考_選擇題每字一題_交卷顯示分數', async ({ page }) => {
+  test('今天的字全打勾_跳到單字小考頁_header標題單字小考', async ({ page }) => {
+    const vocab = new VocabPage(page)
+    await vocab.goto(undefined, '?exam=cap')
+
+    await vocab.learnAllToday()
+
+    await expect(page).toHaveURL(/\/vocab\/quiz\?exam=cap$/)
+    await expect(page.getByTestId('app-header').getByRole('heading', { level: 1 })).toHaveText('單字小考')
+    await expect(page).toHaveTitle('國中教育會考 單字小考｜考古題')
+    await expect(vocab.quiz).toBeVisible()
+  })
+
+  test('小考頁_按返回鍵_回到背單字頁', async ({ page }) => {
+    const vocab = new VocabPage(page)
+    await vocab.goto(undefined, '?exam=cap')
+    await vocab.learnAllToday()
+    await expect(page).toHaveURL(/\/vocab\/quiz\?exam=cap$/)
+
+    await expect(page.getByTestId('app-back')).toHaveAccessibleName('返回背單字')
+    await page.getByTestId('app-back').click()
+
+    await expect(page).toHaveURL(/\/vocab\?exam=cap$/)
+    await expect(page.getByTestId('vocab-done')).toBeVisible()
+  })
+
+  test('已經背完再回單字頁_不會自動跳走_按去小考才過去', async ({ page }) => {
+    const vocab = new VocabPage(page)
+    await vocab.goto(undefined, '?exam=cap')
+    await vocab.learnAllToday()
+    await expect(page).toHaveURL(/\/vocab\/quiz/)
+
+    await vocab.goto(undefined, '?exam=cap')
+    await expect(page.getByTestId('vocab-done')).toBeVisible()
+    await expect(page).toHaveURL(/\/vocab\?exam=cap$/)
+    await expect(vocab.quiz).toHaveCount(0)
+
+    await page.getByTestId('vocab-go-quiz').click()
+    await expect(page).toHaveURL(/\/vocab\/quiz\?exam=cap$/)
+  })
+
+  test('今天的字還沒背完就打開小考頁_提醒先背完_可回單字頁', async ({ page }) => {
+    const vocab = new VocabPage(page)
+    await vocab.gotoQuiz(undefined, '?exam=cap')
+
+    await expect(vocab.quiz).toHaveCount(0)
+    await expect(page.getByTestId('vocab-quiz-not-ready')).toContainText('還沒背完')
+    await page.getByTestId('vocab-quiz-not-ready').getByRole('link').click()
+    await expect(page).toHaveURL(/\/vocab\?exam=cap$/)
+  })
+
+  test('小考頁_選擇題每字一題_交卷顯示分數', async ({ page }) => {
     const vocab = new VocabPage(page)
     await vocab.goto(undefined, '?exam=cap')
 
@@ -175,7 +225,7 @@ test.describe('必背單字每日規劃', () => {
     await expect(vocab.questions.first()).toHaveAttribute('data-result', /correct|wrong/)
   })
 
-  test('填充題_顯示首尾字母_填對中間字母算對', async ({ page }) => {
+  test('小考頁_填充題_顯示首尾字母_填對中間字母算對', async ({ page }) => {
     const vocab = new VocabPage(page)
     await vocab.goto(undefined, '?exam=cap')
 

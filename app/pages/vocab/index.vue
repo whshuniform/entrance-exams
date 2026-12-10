@@ -46,15 +46,9 @@
         </label>
       </div>
       <VocabTodayWords :words="plan.words" :learned="learned" :hide-meaning="hideMeaning" @toggle="toggle" />
-    </section>
-
-    <section
-      v-if="quizReady"
-      data-test="vocab-quiz-section"
-      :class="[$style['vocab-page__card'], $style['vocab-page__section']]"
-    >
-      <h2 :class="$style['vocab-page__heading']">今天的小考</h2>
-      <VocabTodayQuiz :words="plan.words" :pool="exam.words" />
+      <div v-if="todayDone" :class="$style['vocab-page__go-quiz']">
+        <Button data-test="vocab-go-quiz" label="去小考" @click="goQuiz" />
+      </div>
     </section>
 
     <section v-if="schedule.length" data-test="vocab-plan" :class="[$style['vocab-page__card'], $style['vocab-page__section']]">
@@ -81,7 +75,7 @@
 import { findExam } from '~/data/catalog'
 import { vocabExams } from '~/data/vocab'
 
-const { exam, examId, examDate, hideMeaning, levels, total, learnedCount, plan, schedule, toggle, resetProgress, learned } =
+const { exam, examId, examDate, hideMeaning, levels, total, learnedCount, plan, schedule, todayDone, toggle, resetProgress, learned } =
   useVocabPlan(vocabExams)
 
 // 從考試頁進來時網址帶 ?exam=gsat|cap，直接選好那個考試
@@ -103,8 +97,15 @@ usePageSeo({
   breadcrumbs: [{ name: '背單字', path: '/vocab' }],
 })
 
-/** 今天的字全部打勾後才出小考 */
-const quizReady = computed(() => plan.value.words.length > 0 && plan.value.doneToday === plan.value.words.length)
+/** 今天的字背完後的小考頁，考的是同一批字 */
+const quizPath = computed(() => `/vocab/quiz?exam=${examKind.value.id}`)
+function goQuiz() {
+  return navigateTo(quizPath.value)
+}
+// 打勾打到最後一個字時直接跳到小考；之前就背完的，回來看時不會被跳走，按「去小考」
+watch(todayDone, (done, before) => {
+  if (done && !before) goQuiz()
+})
 
 const hideId = useId()
 const percent = computed(() => (total.value ? (learnedCount.value / total.value) * 100 : 0))
@@ -240,6 +241,11 @@ function onReset() {
     font-size: 0.95rem;
     font-weight: 700;
     cursor: pointer;
+  }
+
+  &__go-quiz {
+    margin-top: 1rem;
+    text-align: center;
   }
 
   &__footer {

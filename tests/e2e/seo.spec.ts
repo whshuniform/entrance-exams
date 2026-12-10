@@ -89,6 +89,13 @@ test.describe('SEO 與社群分享', () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow')
   })
 
+  test('單字小考頁_每個人的字不同_不讓搜尋引擎收錄', async ({ page }) => {
+    await page.goto('/vocab/quiz?exam=gsat')
+
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow')
+    await expect(page).toHaveTitle('大學學科能力測驗 單字小考｜考古題')
+  })
+
   test('sitemap_列出所有靜態頁_不含作答頁', async ({ request }) => {
     const response = await request.get('/sitemap.xml')
     const xml = await response.text()
@@ -98,6 +105,7 @@ test.describe('SEO 與社群分享', () => {
       expect(xml).toContain(`<loc>${SITE}${page === '/' ? '/' : `${page}/`}</loc>`)
     }
     expect(xml).not.toContain('/quiz')
+    expect(xml).not.toContain('/vocab/quiz')
   })
 
   test('robots_開放收錄並指向sitemap', async ({ request }) => {

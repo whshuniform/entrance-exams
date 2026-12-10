@@ -36,10 +36,16 @@ export class VocabPage {
     return this.words.filter({ hasText: text }).first()
   }
 
+  /** 直接打開單字小考頁 */
+  async gotoQuiz(today = '2026-10-10T09:00:00', query = '') {
+    await this.page.clock.setFixedTime(new Date(today))
+    await this.page.goto(`/vocab/quiz${query}`)
+    await expect(this.page.getByTestId('vocab-quiz-page')).toHaveAttribute('data-ready', 'true')
+  }
+
   /** 把今天要背的字全部打勾 */
   async learnAllToday() {
     const count = await this.words.count()
     for (let i = 0; i < count; i++) await this.words.nth(i).locator('label').click()
-    await expect(this.page.getByTestId('vocab-done')).toBeVisible()
   }
 }
