@@ -150,4 +150,46 @@ test.describe('必背單字每日規劃', () => {
     await expect(vocab.summary).toContainText('考試日已經到了')
     await expect(vocab.words).toHaveCount(0)
   })
+
+  test('今天的字還沒背完_沒有小考', async ({ page }) => {
+    const vocab = new VocabPage(page)
+    await vocab.goto(undefined, '?exam=cap')
+
+    await expect(vocab.words).toHaveCount(6)
+    await expect(vocab.quiz).toHaveCount(0)
+  })
+
+  test('今天的字全打勾_出現小考_選擇題每字一題_交卷顯示分數', async ({ page }) => {
+    const vocab = new VocabPage(page)
+    await vocab.goto(undefined, '?exam=cap')
+
+    await vocab.learnAllToday()
+    await vocab.quiz.getByTestId('vocab-quiz-choice').click()
+
+    await expect(vocab.questions).toHaveCount(6)
+    await expect(vocab.questions.first().getByRole('radio')).toHaveCount(4)
+    await vocab.questions.first().locator('label').first().click()
+    await vocab.quiz.getByTestId('vocab-quiz-submit').click()
+
+    await expect(vocab.quiz.getByTestId('vocab-quiz-score')).toContainText('/ 6 題')
+    await expect(vocab.questions.first()).toHaveAttribute('data-result', /correct|wrong/)
+  })
+
+  test('填充題_顯示首尾字母_填對中間字母算對', async ({ page }) => {
+    const vocab = new VocabPage(page)
+    await vocab.goto(undefined, '?exam=cap')
+
+    await vocab.learnAllToday()
+    await vocab.quiz.getByTestId('vocab-quiz-blank').click()
+
+    // 會考字表第 2 個字是 a few：首字 a、尾字 w，中間填 fe
+    const question = vocab.questions.filter({ hasText: '一些' })
+    await expect(question.getByTestId('vocab-quiz-first')).toHaveText('a')
+    await expect(question.getByTestId('vocab-quiz-last')).toHaveText('w')
+    await question.getByRole('textbox').fill('fe')
+    await vocab.quiz.getByTestId('vocab-quiz-submit').click()
+
+    await expect(question).toHaveAttribute('data-result', 'correct')
+    await expect(vocab.quiz.getByTestId('vocab-quiz-score')).toContainText('答對 1 / 6 題')
+  })
 })

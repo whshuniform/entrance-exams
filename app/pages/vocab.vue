@@ -48,6 +48,15 @@
       <VocabTodayWords :words="plan.words" :learned="learned" :hide-meaning="hideMeaning" @toggle="toggle" />
     </section>
 
+    <section
+      v-if="quizReady"
+      data-test="vocab-quiz-section"
+      :class="[$style['vocab-page__card'], $style['vocab-page__section']]"
+    >
+      <h2 :class="$style['vocab-page__heading']">今天的小考</h2>
+      <VocabTodayQuiz :words="plan.words" :pool="exam.words" />
+    </section>
+
     <section v-if="schedule.length" data-test="vocab-plan" :class="[$style['vocab-page__card'], $style['vocab-page__section']]">
       <h2 :class="$style['vocab-page__heading']">每天的進度</h2>
       <VocabPlanSchedule :days="schedule" />
@@ -87,6 +96,9 @@ const back = computed(() => ({ to: `/${examKind.value.id}`, label: examKind.valu
 
 // 網頁標題用考試全名，例如「大學學科能力測驗 背單字」
 useHead({ title: () => `${examKind.value.fullName} 背單字` })
+
+/** 今天的字全部打勾後才出小考 */
+const quizReady = computed(() => plan.value.words.length > 0 && plan.value.doneToday === plan.value.words.length)
 
 const hideId = useId()
 const percent = computed(() => (total.value ? (learnedCount.value / total.value) * 100 : 0))
