@@ -81,6 +81,8 @@ export function useVocabPlan(exams: VocabExam[], options: { today?: () => string
   }))
   const plan = computed(() => planToday(planInput.value))
   const schedule = computed(() => planSchedule(planInput.value))
+  /** 今天的字全部打勾了（今天沒有字不算） */
+  const todayDone = computed(() => plan.value.words.length > 0 && plan.value.doneToday === plan.value.words.length)
 
   function isLearned(word: string) {
     return Boolean(progress.value.learned[word])
@@ -98,5 +100,5 @@ export function useVocabPlan(exams: VocabExam[], options: { today?: () => string
 
   watch(state, value => save(value), { deep: true, flush: 'sync' })
 
-  return { exams, exam, examId, examDate, hideMeaning, levels, learned, total, learnedCount, plan, schedule, isLearned, toggle, resetProgress }
+  return { exams, exam, examId, examDate, hideMeaning, levels, learned, total, learnedCount, plan, schedule, todayDone, isLearned, toggle, resetProgress }
 }

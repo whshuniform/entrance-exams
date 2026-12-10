@@ -13,14 +13,15 @@ export default defineNuxtConfig({
   modules: ['@primevue/nuxt-module'],
   css: ['katex/dist/katex.min.css', '~/assets/css/index.scss'],
   // 作答頁依網址參數出題、隨機抽題，只在瀏覽器畫；靜態輸出時仍產生 /quiz 頁
-  // 單字頁的進度存在瀏覽器，也只在瀏覽器畫
+  // 單字頁、單字小考頁的進度存在瀏覽器，也只在瀏覽器畫
   routeRules: {
     '/quiz': { ssr: false },
     '/vocab': { ssr: false },
+    '/vocab/quiz': { ssr: false },
   },
   nitro: {
     // sitemap 的頁面＋作答頁，再加上 sitemap.xml、robots.txt
-    prerender: { routes: [...SITE_PAGES, '/quiz', '/sitemap.xml', '/robots.txt'] },
+    prerender: { routes: [...SITE_PAGES, '/quiz', '/vocab/quiz', '/sitemap.xml', '/robots.txt'] },
   },
   runtimeConfig: {
     public: { siteUrl },
