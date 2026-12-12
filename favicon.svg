@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 手繪風網站圖示：米色答案卡＋深藍塗卡＋紅筆打勾 -->
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="#fbf7ec"/>
+  <path d="M10 9 C 24 7, 40 8, 54 10 C 56 24, 55 40, 54 55 C 40 57, 24 56, 10 54 C 8 40, 9 24, 10 9 Z" fill="#fffdf7" stroke="#22365c" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="22" cy="22" r="5" fill="#22365c"/>
+  <circle cx="37" cy="22" r="5" fill="none" stroke="#22365c" stroke-width="2.5"/>
+  <circle cx="22" cy="36" r="5" fill="none" stroke="#22365c" stroke-width="2.5"/>
+  <circle cx="37" cy="36" r="5" fill="#22365c"/>
+  <path d="M30 46 C 34 48, 37 51, 39 55 C 44 44, 50 36, 59 29" fill="none" stroke="#d1372e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
