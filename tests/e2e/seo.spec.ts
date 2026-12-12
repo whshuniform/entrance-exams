@@ -70,6 +70,12 @@ test.describe('SEO 與社群分享', () => {
     }
   }
 
+  test('首頁_有Google_Search_Console驗證標記', async ({ request }) => {
+    const { meta } = await rawHead(request, '/')
+
+    expect(meta('name', 'google-site-verification')).toBe('4Nt-T6gkNu28DmYEj9vOQ0T7ARvBwlCl0F_jv472vTA')
+  })
+
   test('首頁_有網站結構化資料', async ({ request }) => {
     const { jsonLd } = await rawHead(request, '/')
 

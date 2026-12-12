@@ -48,6 +48,8 @@ export default defineNuxtConfig({
         { property: 'og:image:height', content: String(OG_IMAGE_SIZE.height) },
         { property: 'og:image:alt', content: pageTitle() },
         { name: 'twitter:card', content: 'summary_large_image' },
+        // Google Search Console 驗證網站擁有者（YZ 的帳號，2026-12-12）
+        { name: 'google-site-verification', content: '4Nt-T6gkNu28DmYEj9vOQ0T7ARvBwlCl0F_jv472vTA' },
       ],
       link: [
         // app.head 的連結不會自動加 baseURL，要自己接
