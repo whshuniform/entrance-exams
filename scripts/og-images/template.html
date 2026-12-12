@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap">
+<style>
+  /* 分享圖：跟網站同一套手繪風色票（app/assets/css/variables.scss） */
+  :root {
+    --paper: #fbf7ec; --line: #dfe7f1; --margin: #f2b8b5; --card: #fffdf7;
+    --ink: #22365c; --ink-soft: #4e5d78; --pencil: #6b614b; --red: #d1372e;
+    --marker: #ffe58a; --tape: rgb(240 216 140 / 70%);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden; position: relative;
+    font-family: "LXGW WenKai TC", serif; color: var(--ink);
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(90deg, transparent 96px, var(--margin) 96px, var(--margin) 99px, transparent 99px),
+      repeating-linear-gradient(var(--paper) 0 41px, var(--line) 41px 42px);
+  }
+  .text { position: absolute; left: 150px; top: 120px; width: 620px; }
+  .kicker { font-size: 34px; color: var(--ink-soft); margin: 0 0 6px; }
+  h1 {
+    font-size: 116px; line-height: 1.15; margin: 0; font-weight: 700; display: inline-block;
+    background: linear-gradient(transparent 62%, var(--marker) 62%, var(--marker) 92%, transparent 92%);
+    padding: 0 8px; margin-left: -8px;
+  }
+  .sub { font-size: 40px; margin: 26px 0 0; line-height: 1.45; }
+  .points { font-size: 30px; color: var(--pencil); margin: 18px 0 0; }
+  .url { position: absolute; left: 150px; bottom: 34px; font-size: 26px; color: var(--pencil); }
+
+  /* 右邊：一張歪歪貼著的答案卡 */
+  .card {
+    position: absolute; right: 90px; top: 110px; width: 300px; height: 380px; transform: rotate(4deg);
+    background: var(--card); border: 3px solid var(--ink);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; box-shadow: 5px 6px 0 var(--ink);
+    padding: 54px 34px 0;
+  }
+  .tape {
+    position: absolute; top: -20px; left: 92px; width: 120px; height: 38px; background: var(--tape);
+    transform: rotate(-6deg);
+  }
+  .row { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; font-size: 28px; }
+  .row b { width: 34px; text-align: right; font-weight: 400; color: var(--ink-soft); }
+  .bubble { width: 36px; height: 36px; border: 2.5px solid var(--ink); border-radius: 50%; font-size: 20px;
+    display: flex; align-items: center; justify-content: center; }
+  .bubble.on { background: var(--ink); color: var(--card); }
+  .check { position: absolute; right: 26px; top: 230px; width: 190px; height: 170px; }
+</style>
+</head>
+<body>
+  <div class="text">
+    <p class="kicker" id="kicker"></p>
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+    <p class="points" id="points"></p>
+  </div>
+  <div class="card">
+    <div class="tape"></div>
+    <div class="row"><b>1</b><span class="bubble">A</span><span class="bubble on">B</span><span class="bubble">C</span><span class="bubble">D</span></div>
+    <div class="row"><b>2</b><span class="bubble">A</span><span class="bubble">B</span><span class="bubble">C</span><span class="bubble on">D</span></div>
+    <div class="row"><b>3</b><span class="bubble on">A</span><span class="bubble">B</span><span class="bubble">C</span><span class="bubble">D</span></div>
+    <div class="row"><b>4</b><span class="bubble">A</span><span class="bubble">B</span><span class="bubble on">C</span><span class="bubble">D</span></div>
+    <div class="row"><b>5</b><span class="bubble">A</span><span class="bubble on">B</span><span class="bubble">C</span><span class="bubble">D</span></div>
+  </div>
+  <!-- 紅筆打勾：批改用紅色 -->
+  <svg class="check" viewBox="0 0 190 170" fill="none" stroke="#d1372e" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 92 C 34 104, 52 124, 66 150 C 92 96, 130 46, 178 14" />
+  </svg>
+  <p class="url" id="url"></p>
+</body>
+</html>
